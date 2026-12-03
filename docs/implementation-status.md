@@ -25,7 +25,7 @@ Last reviewed: 2026-12-03.
 - CSV/XLSX/PDF exports, campaign QR rendering and live response submission against a running database.
 - Vercel Preview deployment and production readiness.
 
-The source is committed and pushed to `main` (`a9c5fb1` at last verified push). The Supabase access token listed one active project named `Edutrack-portal` with ref `nadggyffjltfdobhhlfz`; its name does not establish that it is the dedicated staging project. No remote migration dry run or seed was run. The project target awaits explicit confirmation, and the hosted database password is not available in the local environment.
+The source is committed and pushed to `main` (`8244d55` before this status update). Supabase CLI 3.5.0 linked project `Edutrack-portal` (ref `nadggyffjltfdobhhlfz`) and completed `db push --dry-run --remote`. The CLI explicitly reported target environment `production` and listed one pending migration (`20261203000100_initial_schema.sql`), with no seeds, roles, or other migration files. Dry-run applied nothing. No migration or staging seed was run; a separate staging project ref and hosted database password are still required.
 
 ## Known remaining implementation work
 
