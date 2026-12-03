@@ -1,0 +1,3 @@
+-- Realistic, repeatable staging records and test accounts are created by
+-- `npm run seed:staging`, which uses the Auth Admin API. Do not seed users
+-- into Production or commit local test credentials.

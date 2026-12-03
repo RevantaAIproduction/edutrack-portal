@@ -1,0 +1,5 @@
+import type { Role } from './types'
+export const canViewAdminTools=(role:Role|null|undefined)=>role==='admin'
+export const canMarkAttendance=(role:Role|null|undefined)=>role==='admin'||role==='trainer'
+export const canExportInstituteReports=(role:Role|null|undefined)=>role==='admin'||role==='management'||role==='trainer'
+export const visibleStudentScope=(role:Role|null|undefined)=>role==='student'?'own':role==='trainer'?'assigned':'institute'

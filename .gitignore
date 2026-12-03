@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+test-credentials.local.json
+.seed-state.local.json
+*.log
+coverage/
+playwright-report/
+test-results/
+.DS_Store
