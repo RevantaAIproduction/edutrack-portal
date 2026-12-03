@@ -19,13 +19,13 @@ Last reviewed: 2026-12-03.
 
 ## Not yet verified in this environment
 
-- Playwright run did not complete or produce a test report in this environment.
+- Playwright discovery lists six tests: two smoke checks and four seeded-role login/navigation/logout checks. The role checks are skipped until the ignored credentials file exists. The attempted browser run did not reach the local Vite server in this environment, so none of the browser workflows are certified.
 - Supabase migrations, pgTAP policies, generated database types and Edge Function deployment.
 - End-to-end sign-in and all four RLS access boundaries against a live Supabase project.
 - CSV/XLSX/PDF exports, campaign QR rendering and live response submission against a running database.
 - Vercel Preview deployment and production readiness.
 
-The workspace initially contained no repository files. GitHub metadata confirmed the specified public repository is empty and `main` is its default branch. GitHub CLI has no authenticated session, ordinary Git network access is unavailable, and Docker Desktop's Linux database service is not running. The connected GitHub integration rejected both Git blob and contents writes with HTTP 403 (`Resource not accessible by integration`), so no remote commit was created.
+The source is committed and pushed to `main` (`a9c5fb1` at last verified push). The Supabase access token listed one active project named `Edutrack-portal` with ref `nadggyffjltfdobhhlfz`; its name does not establish that it is the dedicated staging project. No remote migration dry run or seed was run. The project target awaits explicit confirmation, and the hosted database password is not available in the local environment.
 
 ## Known remaining implementation work
 
