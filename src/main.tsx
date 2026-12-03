@@ -29,12 +29,12 @@ function App(){return <BrowserRouter><AuthProvider><Routes>
     <Route path="/dashboard" element={<Dashboard/>}/>
     <Route path="/attendance" element={<Attendance/>}/>
     <Route path="/students" element={<Students/>}/>
-    <Route path="/trainers" element={<Protected roles={['admin','management']}/>}><Route index element={<Trainers/>}/></Route>
+    <Route path="/trainers" element={<Protected roles={['admin','management','trainer']}/>}><Route index element={<Trainers/>}/></Route>
     <Route path="/academics" element={<Academics/>}/>
     <Route path="/sessions" element={<Sessions/>}/>
     <Route path="/feedback" element={<Feedback/>}/>
     <Route path="/reports" element={<Protected roles={['admin','management','trainer']}/>}><Route index element={<Reports/>}/></Route>
-    <Route path="/settings" element={<Protected roles={['admin']}/>}><Route index element={<Settings/>}/></Route>
+    <Route path="/settings" element={<Settings/>}/>
     <Route path="/admin" element={<Protected roles={['admin']}/>}><Route index element={<AdminTools/>}/></Route>
     <Route index element={<Navigate to="/dashboard" replace/>}/>
     <Route path="*" element={<Navigate to="/dashboard" replace/>}/>
