@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(28);
 
 select ok((select relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='profiles'), 'profiles have row level security');
 select ok((select relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='courses'), 'courses have row level security');
@@ -30,5 +30,9 @@ select throws_ok($$insert into public.courses(title) values ('Unauthorized write
 reset role;
 select ok(public.current_role() is null, 'authorization role comes from a protected profile record');
 select ok(exists(select 1 from pg_policy where polrelid='public.feedback_responses'::regclass and polname='responses restricted to management'), 'raw responses are not exposed to trainers');
+select ok((select relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='feedback_submission_rate_limits'), 'feedback submission rate limits have row level security');
+select ok(not has_function_privilege('anon','public.submit_public_feedback(text,jsonb,text)','execute'), 'anonymous clients must submit through the rate-limited edge function');
+select ok(has_function_privilege('service_role','public.submit_public_feedback_trusted(text,jsonb,text,uuid)','execute'), 'trusted feedback submission is limited to the server role');
+select ok(has_function_privilege('authenticated','public.save_feedback_form(uuid,text,text,timestamp with time zone,timestamp with time zone,jsonb)','execute'), 'authenticated callers can use role-checked versioned form saving');
 select * from finish();
 rollback;

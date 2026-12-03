@@ -16,7 +16,10 @@ import { Reports } from './pages/Reports'
 import { Settings } from './pages/Settings'
 import { Students } from './pages/Students'
 import { AdminTools } from './pages/AdminTools'
+import { Trainers } from './pages/Trainers'
 import './styles.css'
+import './login-responsive.css'
+import './workflow.css'
 
 function App(){return <BrowserRouter><AuthProvider><Routes>
   <Route path="/login" element={<Login/>}/>
@@ -26,6 +29,7 @@ function App(){return <BrowserRouter><AuthProvider><Routes>
     <Route path="/dashboard" element={<Dashboard/>}/>
     <Route path="/attendance" element={<Attendance/>}/>
     <Route path="/students" element={<Students/>}/>
+    <Route path="/trainers" element={<Protected roles={['admin','management']}/>}><Route index element={<Trainers/>}/></Route>
     <Route path="/academics" element={<Academics/>}/>
     <Route path="/sessions" element={<Sessions/>}/>
     <Route path="/feedback" element={<Feedback/>}/>

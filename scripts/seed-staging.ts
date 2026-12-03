@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createClient } from '@supabase/supabase-js'
 
@@ -6,9 +6,11 @@ const env = process.env
 const url = env.SUPABASE_URL
 const secret = env.SUPABASE_SECRET_KEY
 const ref = url ? new URL(url).hostname.split('.')[0] : ''
+const knownProductionProjectRef = 'nadggyffjltfdobhhlfz'
 if (env.APP_ENV !== 'staging') throw new Error('Seed blocked: APP_ENV must be exactly "staging".')
 if (!url || !secret) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY in the local staging environment.')
 if (!env.EDUTRACK_STAGING_PROJECT_REF || env.EDUTRACK_STAGING_PROJECT_REF !== ref) throw new Error('Seed blocked: EDUTRACK_STAGING_PROJECT_REF must match the Supabase project URL.')
+if (ref === knownProductionProjectRef) throw new Error('Seed blocked: this project was verified as Production and can never be used for staging seed data.')
 if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_URL !== url) throw new Error('Seed blocked: frontend and seed project URLs do not match.')
 if (url.includes('prod') || url.includes('production')) throw new Error('Seed blocked: the configured project URL looks like production.')
 const supabase = createClient(url, secret, { auth: { autoRefreshToken: false, persistSession: false } })
@@ -81,7 +83,7 @@ for(let index=0;index<sessions.length;index++){
 }
 let {data:form,error:formError}=await supabase.from('feedback_forms').select('id,version').eq('title','PDD Session Feedback').maybeSingle()
 if(formError)throw formError
-if(!form){const created=await supabase.from('feedback_forms').insert({title:'PDD Session Feedback',instructions:'Your answers help us improve upcoming classes.',created_by:adminId}).select('id,version').single();if(created.error)throw created.error;form=created.data
+if(!form){const formId=randomUUID();const created=await supabase.from('feedback_forms').insert({id:formId,form_group_id:formId,title:'PDD Session Feedback',instructions:'Your answers help us improve upcoming classes.',created_by:adminId}).select('id,version').single();if(created.error)throw created.error;form=created.data
   const questions=[{form_id:form.id,form_version:1,prompt:'How would you rate the session?',question_type:'star_rating',required:true,display_order:0,settings:{min:1,max:5,min_label:'Needs improvement',max_label:'Excellent'}},{form_id:form.id,form_version:1,prompt:'What should we keep or improve?',question_type:'paragraph',required:false,display_order:1,settings:{}}]
   const added=await supabase.from('feedback_questions').insert(questions);if(added.error)throw added.error
 }
